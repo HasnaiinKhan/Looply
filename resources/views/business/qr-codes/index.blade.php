@@ -11,7 +11,7 @@
     }
 </style>
 
-<div class="space-y-6">
+<div class="w-full space-y-6">
 
     {{-- ── Primary QR Feature Card ── --}}
     @php $primaryQr = $qrCodes->firstWhere('name', 'Primary QR') ?? $qrCodes->first(); @endphp
@@ -26,19 +26,19 @@
                 </div>
                 <div class="flex flex-wrap gap-2 mt-4">
                     <a href="{{ route('business.qr-codes.download', [$primaryQr->id, 'format' => 'png']) }}"
-                        class="flex items-center gap-1.5 bg-white text-indigo-600 text-xs font-semibold px-4 py-2 rounded-lg hover:bg-indigo-50 transition-colors">
-                        <i class="fa-solid fa-download w-4 h-4"></i>
-                        Download PNG
+                        class="inline-flex items-center gap-2 bg-white text-indigo-600 text-xs font-semibold px-4 py-2 rounded-lg hover:bg-indigo-50 transition-colors">
+                        <i class="fa-solid fa-download" style="width: 1rem; text-align: center;"></i>
+                        <span>Download PNG</span>
                     </a>
                     <a href="{{ route('business.qr-codes.download', [$primaryQr->id, 'format' => 'svg']) }}"
-                        class="flex items-center gap-1.5 bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-white/30 transition-colors">
-                        <i class="fa-solid fa-download w-4 h-4"></i>
-                        Download SVG
+                        class="inline-flex items-center gap-2 bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-white/30 transition-colors">
+                        <i class="fa-solid fa-download" style="width: 1rem; text-align: center;"></i>
+                        <span>Download SVG</span>
                     </a>
                     <button onclick="showQrPreview({{ $primaryQr->id }})"
-                        class="flex items-center gap-1.5 bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-white/30 transition-colors">
-                        <i class="fa-solid fa-eye w-4 h-4"></i>
-                        Preview
+                        class="inline-flex items-center gap-2 bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded-lg hover:bg-white/30 transition-colors">
+                        <i class="fa-solid fa-eye" style="width: 1rem; text-align: center;"></i>
+                        <span>Preview</span>
                     </button>
                 </div>
             </div>
@@ -83,9 +83,9 @@
             </div>
             @endif
             <button type="submit"
-                class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors flex items-center gap-2">
-                <i class="fa-solid fa-plus w-4 h-4"></i>
-                Create
+                class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors">
+                <i class="fa-solid fa-plus" style="width: 1rem; text-align: center;"></i>
+                <span>Create</span>
             </button>
         </form>
         @if($errors->has('limit'))
@@ -104,7 +104,7 @@
 
         @if($qrCodes->isEmpty())
         <div class="text-center py-12">
-            <i class="fa-solid fa-qrcode text-4xl text-gray-200 mb-3"></i>
+            <i class="fa-solid fa-qrcode text-4xl text-gray-200 mb-3" style="display: block; margin-bottom: 1rem;"></i>
             <p class="font-medium text-gray-700">No QR codes yet</p>
             <p class="text-sm text-gray-400 mt-1">Create your first QR code above.</p>
         </div>
@@ -130,17 +130,17 @@
                 </div>
                 <div class="flex items-center gap-1 flex-shrink-0">
                     <button onclick="showQrPreview({{ $qr->id }})"
-                        class="p-2 hover:bg-gray-100 rounded-lg text-gray-400 hover:text-gray-600 transition-colors" title="Preview">
-                        <i class="fa-solid fa-eye w-4 h-4"></i>
+                        class="p-2 hover:bg-gray-100 rounded-lg text-gray-400 hover:text-gray-600 transition-colors inline-flex items-center justify-center" title="Preview">
+                        <i class="fa-solid fa-eye" style="width: 1rem; height: 1rem; text-align: center;"></i>
                     </button>
                     <a href="{{ route('business.qr-codes.download', [$qr->id, 'format' => 'png']) }}"
-                        class="p-2 hover:bg-gray-100 rounded-lg text-gray-400 hover:text-gray-600 transition-colors" title="Download PNG">
-                        <i class="fa-solid fa-download w-4 h-4"></i>
+                        class="p-2 hover:bg-gray-100 rounded-lg text-gray-400 hover:text-gray-600 transition-colors inline-flex items-center justify-center" title="Download PNG">
+                        <i class="fa-solid fa-download" style="width: 1rem; height: 1rem; text-align: center;"></i>
                     </a>
                     <form id="delete-qr-{{ $qr->id }}" action="{{ route('business.qr-codes.destroy', $qr->id) }}" method="POST">
                         @csrf @method('DELETE')
-                        <button type="button" onclick="showConfirmModal('Delete this QR code? This cannot be undone.', () => document.getElementById('delete-qr-{{ $qr->id }}').submit())" class="p-2 hover:bg-red-600 rounded-lg text-gray-400 hover:text-red-600 transition-colors" title="Delete">
-                            <i class="fa-solid fa-trash w-4 h-4"></i>
+                        <button type="button" onclick="showConfirmModal('Delete this QR code? This cannot be undone.', () => document.getElementById('delete-qr-{{ $qr->id }}').submit())" class="p-2 hover:bg-red-600 rounded-lg text-gray-400 hover:text-red-600 transition-colors inline-flex items-center justify-center" title="Delete">
+                            <i class="fa-solid fa-trash" style="width: 1rem; height: 1rem; text-align: center;"></i>
                         </button>
                     </form>
                 </div>
@@ -156,8 +156,8 @@
     <div class="bg-white rounded-3xl shadow-2xl w-full max-w-xs p-6 text-center">
         <div class="flex items-center justify-between mb-4">
             <h3 class="font-bold text-gray-900" id="qr-modal-title">QR Code</h3>
-            <button onclick="document.getElementById('qr-preview-modal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
-                <i class="fa-solid fa-xmark w-5 h-5"></i>
+            <button onclick="document.getElementById('qr-preview-modal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600 inline-flex items-center justify-center">
+                <i class="fa-solid fa-xmark" style="width: 1.25rem; height: 1.25rem; text-align: center;"></i>
             </button>
         </div>
         <div id="qr-modal-content" class="flex items-center justify-center min-h-48">
@@ -166,48 +166,10 @@
         <p id="qr-modal-url" class="text-xs text-gray-400 mt-3 break-all font-mono"></p>
     </div>
 </div>
-
-
-
-
-{{-- ── Confirmation Modal ── --}}
-<div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
-        <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-exclamation text-red-600 text-lg"></i>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900">Confirm Action</h3>
-        </div>
-        <p class="text-sm text-gray-600 mb-6" id="confirm-message"></p>
-        <div class="flex gap-3">
-            <button onclick="closeConfirmModal()" class="flex-1 border border-gray-300 text-gray-700 font-medium py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                <i class="fa-solid fa-xmark mr-1"></i>Cancel
-            </button>
-            <button id="confirm-btn-confirm" class="flex-1 hover:bg-red-600 text-white font-medium py-2.5 rounded-lg transition-colors Darkred" style="background-color:red;">
-                <i class="fa-solid fa-check mr-1"></i>Delete
-            </button>
-        </div>
-    </div>
-</div>
 @endsection
 
 @push('scripts')
 <script>
-// Global confirmation modal
-function showConfirmModal(message, onConfirm) {
-    document.getElementById('confirm-message').textContent = message;
-    document.getElementById('confirm-modal').classList.remove('hidden');
-    document.getElementById('confirm-btn-confirm').onclick = () => {
-        document.getElementById('confirm-modal').classList.add('hidden');
-        onConfirm();
-    };
-}
-
-function closeConfirmModal() {
-    document.getElementById('confirm-modal').classList.add('hidden');
-}
-
 // Load primary QR on page load
 document.addEventListener('DOMContentLoaded', () => {
     @if($primaryQr)

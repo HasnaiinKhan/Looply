@@ -3,7 +3,7 @@
 @section('page-title', 'Reward Redemptions')
 
 @section('content')
-<div class="bg-white rounded-2xl border border-gray-100 overflow-hidden">
+<div class="w-full bg-white rounded-2xl border border-gray-100 overflow-hidden">
     <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
         <h3 class="font-semibold text-gray-900">All Redemptions <span class="text-gray-400 font-normal text-sm">({{ $redemptions->total() }})</span></h3>
         <button onclick="document.getElementById('verify-modal').classList.remove('hidden')"

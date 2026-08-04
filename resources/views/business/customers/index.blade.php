@@ -4,7 +4,7 @@
 @section('page-subtitle', 'Manage and understand your customer base')
 
 @section('content')
-<div class="space-y-6">
+<div class="w-full space-y-6">
 
     {{-- ── Filters ── --}}
     <div class="bg-white rounded-2xl border border-gray-100 p-4">

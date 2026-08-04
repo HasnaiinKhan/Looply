@@ -3,7 +3,7 @@
 @section('page-title', 'Settings')
 
 @section('content')
-<div class="max-w-3xl space-y-6">
+<div class="w-full space-y-6">
 
     {{-- ── Business Profile ── --}}
     <div class="bg-white rounded-2xl border border-gray-100 p-6">
@@ -175,27 +175,6 @@
 </div>
 @endsection
 
-{{-- ── Confirmation Modal ── --}}
-<div id="confirm-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-    <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
-        <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
-                <i class="fa-solid fa-exclamation text-red-600 text-lg"></i>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900">Confirm Action</h3>
-        </div>
-        <p class="text-sm text-gray-600 mb-6" id="confirm-message"></p>
-        <div class="flex gap-3">
-            <button onclick="closeConfirmModal()" class="flex-1 border border-gray-300 text-gray-700 font-medium py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                <i class="fa-solid fa-xmark mr-1"></i>Cancel
-            </button>
-            <button id="confirm-btn-confirm" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-medium py-2.5 rounded-lg transition-colors">
-                <i class="fa-solid fa-check mr-1"></i>Delete
-            </button>
-        </div>
-    </div>
-</div>
-
 @push('scripts')
 <script>
 function previewImg(input, previewId) {
@@ -209,19 +188,5 @@ function previewImg(input, previewId) {
 document.querySelector('[name=primary_color]').addEventListener('input', function() {
     document.getElementById('color-hex').value = this.value;
 });
-
-// Global confirmation modal
-function showConfirmModal(message, onConfirm) {
-    document.getElementById('confirm-message').innerHTML = message;
-    document.getElementById('confirm-modal').classList.remove('hidden');
-    document.getElementById('confirm-btn-confirm').onclick = () => {
-        document.getElementById('confirm-modal').classList.add('hidden');
-        onConfirm();
-    };
-}
-
-function closeConfirmModal() {
-    document.getElementById('confirm-modal').classList.add('hidden');
-}
 </script>
 @endpush

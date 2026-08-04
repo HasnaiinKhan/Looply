@@ -11,7 +11,7 @@
     <div class="flex items-center gap-3 bg-amber-50 border border-amber-200 text-amber-800 px-5 py-3.5 rounded-xl text-sm">
         <i class="fa-solid fa-clock text-amber-500 flex-shrink-0"></i>
         <span>Your free trial ends on <strong>{{ $business->trial_ends_at->format('M d, Y') }}</strong> ({{ $business->trial_ends_at->diffForHumans() }}).</span>
-        <a href="#" class="ml-auto font-semibold text-amber-700 hover:text-amber-900 whitespace-nowrap">Upgrade now <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        <a href="{{ route('business.upgrade.index') }}" class="ml-auto font-semibold text-amber-700 hover:text-amber-900 whitespace-nowrap transition-colors hover:text-amber-800">Upgrade now <i class="fa-solid fa-arrow-right ml-1"></i></a>
     </div>
     @endif
 

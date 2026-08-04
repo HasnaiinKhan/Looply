@@ -4,7 +4,7 @@
 @section('page-subtitle', 'Customer profile and loyalty history')
 
 @section('content')
-<div class="space-y-6">
+<div class="w-full space-y-6">
 
     {{-- Back --}}
     <a href="{{ route('business.customers.index') }}" class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700">

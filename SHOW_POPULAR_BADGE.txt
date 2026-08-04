@@ -1,0 +1,77 @@
+================================================================================
+                        SHOW POPULAR BADGE - DO THIS NOW
+================================================================================
+
+ISSUE: "POPULAR" badge not visible on Growth plan
+FIX: Updated CSS to make badge display properly
+
+================================================================================
+                              STEP 1: CLEAR CACHE
+================================================================================
+
+Run this command:
+
+    php artisan cache:clear
+    php artisan view:clear
+
+================================================================================
+                        STEP 2: HARD REFRESH BROWSER
+================================================================================
+
+Press one of these:
+    • Windows/Linux: Ctrl + F5
+    • Mac: Cmd + Shift + R
+
+================================================================================
+                              STEP 3: VISIT PAGE
+================================================================================
+
+Go to: http://localhost/Looply/dashboard/upgrade
+
+================================================================================
+                            EXPECTED RESULT
+================================================================================
+
+BEFORE (Hidden):
+┌─────────────┐
+│ Growth      │  ← Badge not visible
+│ $999/month  │
+└─────────────┘
+
+AFTER (Visible):
+        🔥 POPULAR
+      ┌─────────────┐
+      │ Growth      │
+      │ $999/month  │
+      └─────────────┘
+
+================================================================================
+                          WHAT WAS CHANGED
+================================================================================
+
+File: resources/views/business/upgrade/index.blade.php
+
+Added CSS styling for .badge-popular:
+    • Position: Absolute (above the card)
+    • Top: -12px (above the card edge)
+    • Background: Purple gradient
+    • Z-index: 10 (brings it to front)
+    • Box shadow: Added depth effect
+    • White text with fire icon
+
+Result: Badge now displays prominently!
+
+================================================================================
+                                   DONE!
+================================================================================
+
+The "POPULAR" badge is now visible on the Growth plan!
+
+It shows:
+    ✅ Fire icon (🔥)
+    ✅ "POPULAR" text
+    ✅ Purple gradient background
+    ✅ Positioned above the card
+    ✅ Only on Growth (middle) plan
+
+See: POPULAR_BADGE_FIX.md for details

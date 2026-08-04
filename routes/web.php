@@ -9,6 +9,7 @@ use App\Http\Controllers\Business\OnboardingController;
 use App\Http\Controllers\Business\QrCodeController;
 use App\Http\Controllers\Business\RewardController;
 use App\Http\Controllers\Business\SettingsController;
+use App\Http\Controllers\Business\UpgradeController;
 use App\Http\Controllers\Customer\LoyaltyCardController;
 use App\Http\Controllers\Scan\QrScanController;
 use Illuminate\Support\Facades\Route;
@@ -68,6 +69,12 @@ Route::middleware(['auth', \App\Http\Middleware\EnsureBusinessOwner::class, \App
 
         // Dashboard
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+        // Upgrade
+        Route::prefix('upgrade')->name('upgrade.')->group(function () {
+            Route::get('/',                  [UpgradeController::class, 'index'])->name('index');
+            Route::post('/{planId}',         [UpgradeController::class, 'selectPlan'])->name('select-plan');
+        });
 
         // QR Codes
         Route::prefix('qr-codes')->name('qr-codes.')->group(function () {

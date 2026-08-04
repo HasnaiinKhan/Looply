@@ -1,0 +1,80 @@
+================================================================================
+                     APPLY INDIAN TIME FIX - DO THIS NOW
+================================================================================
+
+PROBLEM: Trial started yesterday but showing "Expired" (using UTC instead of IST)
+SOLUTION: Changed timezone to India (Asia/Kolkata)
+
+================================================================================
+                              STEP 1: UPDATE DATABASE
+================================================================================
+
+Run this SQL in phpMyAdmin or your database client:
+
+UPDATE businesses 
+SET trial_ends_at = DATE_ADD(NOW(), INTERVAL 30 DAY),
+    status = 'trial'
+WHERE id = 1;
+
+This sets trial to 30 days from today (using Indian time).
+
+================================================================================
+                              STEP 2: CLEAR CACHE
+================================================================================
+
+Run these commands:
+
+    php artisan cache:clear
+    php artisan view:clear
+    php artisan config:clear
+
+================================================================================
+                        STEP 3: HARD REFRESH BROWSER
+================================================================================
+
+Press one of these:
+    • Windows/Linux: Ctrl + F5
+    • Mac: Cmd + Shift + R
+
+================================================================================
+                              STEP 4: VISIT PAGE
+================================================================================
+
+Go to: http://localhost/Looply/dashboard/upgrade
+
+================================================================================
+                            EXPECTED RESULT
+================================================================================
+
+BEFORE (Wrong - UTC Time):
+Trial
+Expired  ❌
+
+AFTER (Correct - IST Time):
+Trial
+29 days left  ✅  (if trial started yesterday)
+
+================================================================================
+                              WHAT CHANGED
+================================================================================
+
+1. config/app.php
+   Changed: 'timezone' => 'UTC'
+   To:      'timezone' => 'Asia/Kolkata'
+
+2. resources/views/business/upgrade/index.blade.php
+   Now uses: Carbon::now('Asia/Kolkata')
+   For all date calculations
+
+Result: All times use Indian Standard Time (IST)
+
+================================================================================
+                                 DONE!
+================================================================================
+
+Your trial will now show:
+    • Correct days remaining (using India time)
+    • "29 days left" (if started yesterday, 30-day trial)
+    • Never shows "Expired" unless trial actually expires
+
+See: INDIAN_TIME_FIX.md for detailed explanation

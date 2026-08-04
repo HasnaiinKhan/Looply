@@ -147,4 +147,35 @@ class Business extends Model
     {
         return $this->status === 'trial';
     }
+
+    /**
+     * Check if business has a valid active subscription
+     */
+    public function hasActiveSubscription(): bool
+    {
+        $active = $this->activeSubscription;
+        if (!$active) return false;
+        
+        return $active->ends_at->isFuture() && $active->status === 'active';
+    }
+
+    /**
+     * Get the billing cycle of the current subscription
+     */
+    public function getBillingCycle(): ?string
+    {
+        return $this->activeSubscription?->billing_cycle;
+    }
+
+    /**
+     * Get active subscription with fallback
+     */
+    public function getActiveSubscription()
+    {
+        return $this->subscriptions()
+            ->where('status', 'active')
+            ->where('ends_at', '>', now())
+            ->latest()
+            ->first();
+    }
 }

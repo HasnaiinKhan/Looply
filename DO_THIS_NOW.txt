@@ -1,0 +1,77 @@
+================================================================================
+                    FIX THE "-13 DAYS" ISSUE - DO THIS NOW
+================================================================================
+
+ISSUE: Showing "Trial ends in -13 days" (with minus sign)
+FIX:   Code has been updated to HIDE this counter completely
+
+================================================================================
+                              STEP 1: CLEAR CACHE
+================================================================================
+
+Run this command:
+
+    php artisan cache:clear
+
+================================================================================
+                        STEP 2: HARD REFRESH BROWSER
+================================================================================
+
+Press ONE of these:
+    • Windows/Linux: Ctrl + F5
+    • Mac: Cmd + Shift + R
+
+Or press F12, then Ctrl+Shift+R
+
+================================================================================
+                          STEP 3: RELOAD PAGE
+================================================================================
+
+Visit: http://localhost/Looply/dashboard/upgrade
+
+================================================================================
+                            EXPECTED RESULT
+================================================================================
+
+BEFORE:                          AFTER:
+Trial ends in -13 days    →      (Counter completely hidden)
+
+OR if trial is valid:
+Trial ends in 30 days
+
+================================================================================
+                              WHAT CHANGED
+================================================================================
+
+File: resources/views/business/upgrade/index.blade.php
+
+Simple fix:
+- Check if days > 0 (positive)
+- If YES: Show counter
+- If NO: Hide counter (no negative numbers!)
+
+Result: "-13 days" will NEVER appear again
+
+================================================================================
+                            VERIFY IT WORKED
+================================================================================
+
+✓ Visit: /dashboard/upgrade
+✓ Look at "Current Plan" section
+✓ Expiry counter should be GONE (not showing -13)
+✓ If trial is valid, shows positive days
+✓ Otherwise: counter is hidden
+
+================================================================================
+                           THAT'S IT! YOU'RE DONE
+================================================================================
+
+No more "-13 days"!
+
+If still seeing it:
+    1. Try Ctrl+Shift+Delete to clear browser cache
+    2. Then hard refresh again (Ctrl+F5)
+    3. Close and reopen browser
+    4. Try incognito window
+
+Questions? See: FINAL_FIX.md
